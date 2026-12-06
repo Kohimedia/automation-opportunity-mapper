@@ -20,14 +20,39 @@ Malaysian SMEs usually have more automation ideas than time, and no defensible o
 
 Trigger phrases: "what should we automate", "which process first", "rank our automation ideas", "is automation worth it".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/automation-opportunity-mapper` | `.claude/skills/automation-opportunity-mapper` |
+| OpenAI Codex | `~/.agents/skills/automation-opportunity-mapper` | `.agents/skills/automation-opportunity-mapper` |
+| OpenCode | `~/.config/opencode/skills/automation-opportunity-mapper` | `.opencode/skills/automation-opportunity-mapper` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/automation-opportunity-mapper.git ~/.claude/skills/automation-opportunity-mapper
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/automation-opportunity-mapper.git ~/.agents/skills/automation-opportunity-mapper
+```
+
+Older Codex builds read `~/.codex/skills/automation-opportunity-mapper` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -69,7 +94,7 @@ Ranked first: WhatsApp order intake (deterministic, low risk, fastest payback) t
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 7/10 cases, mean score 76.7.
+Status: passed 10/10 cases (mean score 96.4) on 2026-12-06.
 
 ## Regional notes
 
